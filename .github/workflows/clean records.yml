@@ -4,7 +4,20 @@ on:
 #  schedule:
 #    - cron: '0 0 * * 0'
   workflow_dispatch:
-
+    inputs:
+      days:
+        description: "Days to retain runs"
+        default: "30"
+      minimum_runs:
+        description: "Minimum runs to keep"
+        default: "6"
+      dry_run:
+        description: "dry_run"
+        default: "false"
+        type: choice
+        options:
+          - "false"
+          - "true"
 jobs:
   del_runs:
     runs-on: ubuntu-latest
@@ -18,6 +31,6 @@ jobs:
           token: ${{ secrets.PAT }}
           repository: ${{ github.repository }}
           delete_workflow_pattern: auto_update
-          retain_days: 7
-          keep_minimum_runs: 6
-          dry_run: true
+          retain_days: ${{ github.event.inputs.days }}
+          keep_minimum_runs: ${{ github.event.inputs.minimum_runs }}
+          dry_run: ${{ github.event.inputs.dry_run }}
